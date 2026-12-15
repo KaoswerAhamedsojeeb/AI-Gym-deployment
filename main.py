@@ -15,6 +15,14 @@ from groq import Groq
 from services.coaching.llm import LLMCoach
 from services.coaching.tts import TextToSpeech
 from services.coaching.voice_pipeline import VoicePipeline, autoplay_audio
+import traceback
+try:
+    import pyarrow
+    from streamlit.components.v1 import component_arrow
+except Exception:
+    import streamlit as st
+    st.code(traceback.format_exc())
+    st.stop()
 
   
 def main():
